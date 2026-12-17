@@ -757,7 +757,7 @@
         ring.setAttribute('cx', hx); ring.setAttribute('cy', hy); ring.setAttribute('r', 9 * unit);
       } else ring.setAttribute('cx', -1e6);
 
-      layoutPins(u, unit, far);
+      layoutPins(u, unit, far, x0, vw);
 
       const s = T.stops[clamp(atStop, 0, n - 1)];
       const txt = u < -0.4 ? (inPts ? `Los Angeles → ${T.stops[0].city}` : `${n} stops`) :
@@ -769,7 +769,9 @@
     }
 
     /* pins appear day by day while a stop is on screen, then stay as quiet marks */
-    function layoutPins(u, unit, far) {
+    function layoutPins(u, unit, far, x0, vw) {
+      const small = vw < 600;
+      const bs = small ? 0.84 : 1; // badge scale
       const live = [];
       pins.forEach((p) => {
         const local = u - p.s; // 0 = arriving at this stop
@@ -783,7 +785,7 @@
         live.push(p);
       });
       // nudge badges apart and off the town dots, then draw a lead line back to the real spot
-      const R = 17;
+      const R = small ? 15 : 17;
       const fixed = [];
       pts.forEach(([x, y], i) => {
         fixed.push([x / unit, y / unit]);
@@ -817,7 +819,7 @@
       }
       live.forEach((p) => {
         const x = p.sx * unit, y = p.sy * unit;
-        p.badge.setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${unit.toFixed(5)})`);
+        p.badge.setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${(unit * bs).toFixed(5)})`);
         const moved = Math.hypot(p.sx - p.ox, p.sy - p.oy) > 16;
         p.lead.style.display = p.spot.style.display = moved ? '' : 'none';
         if (moved) {
@@ -825,8 +827,15 @@
           p.lead.setAttribute('x2', x); p.lead.setAttribute('y2', y);
           p.spot.setAttribute('r', 2.2 * unit);
         }
-        const right = p.sx >= p.ox - 1;
-        p.label.setAttribute('x', x + (right ? 1 : -1) * 22 * unit);
+        // label beside the badge, on the side with room
+        const sxView = (x - x0) / unit;
+        const tw = p.label.getComputedTextLength() / unit;
+        const fits = (r) => (r ? sxView + 22 * bs + tw < vw - 6 : sxView - 22 * bs - tw > 6);
+        const clear = (r) => !live.some((o) => o !== p && Math.abs(o.sy - p.sy) < R + 6 &&
+          (r ? o.sx > p.sx && o.sx - R < p.sx + 22 * bs + tw : o.sx < p.sx && o.sx + R > p.sx - 22 * bs - tw));
+        let right = p.sx >= p.ox - 1;
+        if (!fits(right) || (!clear(right) && fits(!right) && clear(!right))) right = !right;
+        p.label.setAttribute('x', x + (right ? 1 : -1) * 22 * bs * unit);
         p.label.setAttribute('y', y);
         p.label.setAttribute('text-anchor', right ? 'start' : 'end');
       });
@@ -838,7 +847,10 @@
   let lenis = null;
   let goTo = () => false;
   function startScroll() {
-    if (!reduced && window.Lenis) lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+    // Phones and tablets keep native scrolling (it's what thumbs expect) and only redraw when the
+    // page actually moves. Mouse and trackpad get Lenis smoothing.
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    if (!reduced && !coarse && window.Lenis) lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
     const mapBox = $('.journey__map');
     const svg = $('#map');
     const arts = [...document.querySelectorAll('.stop')];
@@ -847,8 +859,7 @@
     const pill = $('#nowpill');
     let lastKey = '';
     const n = arts.length;
-    const loop = (time) => {
-      lenis?.raf(time);
+    const render = () => {
       const vh = window.innerHeight;
       const wide = window.innerWidth >= 900;
       const mapRect = mapBox.getBoundingClientRect();
@@ -874,9 +885,17 @@
         map.frame(u, svg.clientWidth || mapRect.width, svg.clientHeight || mapRect.height);
       }
       pill.classList.toggle('is-on', $('#now').getBoundingClientRect().bottom < vh * 0.25);
-      requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    if (lenis) {
+      const loop = (time) => { lenis.raf(time); render(); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    } else {
+      let queued = false;
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      queue();
+    }
 
     goTo = (hash, instant) => {
       const target = hash && document.querySelector(hash);
@@ -885,7 +904,7 @@
       const inJourney = !!target.closest('.journey__stops');
       const offset = inJourney && !wide ? -mapBox.offsetHeight + 1 : 0;
       if (lenis) lenis.scrollTo(target, { offset, duration: instant ? 0 : 1.6, immediate: !!instant });
-      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: instant || reduced ? 'auto' : 'smooth' });
       return true;
     };
     document.addEventListener('click', (e) => {
@@ -934,7 +953,11 @@
     document.fonts?.ready.then(fitPlace);
     let rz = 0;
     addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(fitPlace); });
-    if (location.hash) setTimeout(() => goTo(location.hash, true), 60);
+    if (location.hash) {
+      // jump once now, and again once fonts have settled the layout
+      setTimeout(() => goTo(location.hash, true), 60);
+      document.fonts?.ready.then(() => setTimeout(() => goTo(location.hash, true), 120));
+    }
   }
   main();
 })();

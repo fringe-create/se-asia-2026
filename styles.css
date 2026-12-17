@@ -52,6 +52,8 @@ html[data-sky='dusk'] {
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { background: var(--ground); color: var(--ink); margin: 0; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 html { transition: background-color 1.2s var(--ease); }
 body {
   font-family: var(--font); font-size: 17px; line-height: 1.55; letter-spacing: -0.01em;
@@ -150,7 +152,7 @@ a { color: inherit; }
 /* ── 2 · Journey ─────────────────────────────────────────── */
 .journey { position: relative; }
 .journey__map {
-  position: sticky; top: 0; z-index: 2; height: 44svh; background: var(--ground);
+  position: sticky; top: 0; z-index: 2; height: 42svh; background: var(--ground);
   border-bottom: 1px solid var(--line);
 }
 .journey__map { overflow: hidden; }
@@ -164,6 +166,7 @@ a { color: inherit; }
 .map__bar span { display: block; height: 100%; background: var(--hi); transform-origin: left; transform: scaleX(0); }
 @media (min-width: 900px) { .map__foot { bottom: 22px; } }
 .journey__stops { padding: 0 var(--pad); }
+@media (max-width: 899px) { .stop, .trip-edge { scroll-margin-top: 42svh; } }
 
 @media (min-width: 900px) {
   .journey { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -358,10 +361,65 @@ a { color: inherit; }
 .error { margin-top: 20px; padding: 14px 16px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--hi); max-width: 60ch; }
 .noscript { padding: 24px; }
 
+/* ── phones: the main audience ───────────────────────────── */
 @media (max-width: 599px) {
   body { font-size: 16px; }
-  .stop__days li { grid-template-columns: 5.6em 1fr; gap: 10px; font-size: 15px; }
+  :root { --pad: 20px; }
+  .now {
+    min-height: auto; align-items: flex-start;
+    padding: calc(env(safe-area-inset-top, 0px) + 26px) max(var(--pad), env(safe-area-inset-right, 0px)) 36px max(var(--pad), env(safe-area-inset-left, 0px));
+  }
+  .now__kicker { font-size: 11px; letter-spacing: 0.12em; }
+  .now__country { font-size: 11px; letter-spacing: 0.1em; line-height: 1.6; }
+  /* facts: two clocks side by side, then one full-width row each */
+  .now__facts { margin-top: 22px; column-gap: 16px; }
+  .fact { grid-column: span 12; padding: 12px 0 13px; display: grid; grid-template-columns: 6.6em 1fr; gap: 12px; align-items: baseline; }
+  .fact dt { margin: 0; font-size: 11px; letter-spacing: 0.1em; }
+  .fact dd { font-size: 17px; line-height: 1.4; }
+  .fact--clock { grid-column: span 6; display: block; }
+  .fact--clock dt { margin-bottom: 4px; }
+  .fact--clock dd { display: block; }
+  .fact--clock:has(+ .fact--clock[hidden]) { grid-column: span 12; }
+  .clock { font-size: 32px; }
+  .fact__sub { display: block; font-size: 13px; margin-top: 4px; }
+  .now__note { font-size: 17px; }
+  .now__actions { margin-top: 20px; }
+  .now__actions .btn { flex: 1 1 auto; justify-content: center; }
+  .now__actions .btn:first-child { flex-basis: 100%; min-height: 54px; font-size: 17px; }
+  .rail { margin-top: 26px; }
+  .rail__bar { height: 26px; }
   .rail__labels .is-city { visibility: hidden; }
+
+  .journey__intro { padding: 36px 0 18px; }
+  .journey__lede { font-size: 16px; }
+  .stop { min-height: 52svh; padding: 34px 0 40px; }
+  .stop__city { font-size: clamp(40px, 12vw, 56px); }
+  .stop__sleep dd { font-size: 18px; }
+  .stop__sleep dd span { display: block; margin: 2px 0 6px; }
+  .stop__big { gap: 6px; }
+  .stop__big li { padding: 8px 13px; font-size: 15px; gap: 8px; }
+  .stop__days li { grid-template-columns: 4.4em 1fr; gap: 10px; font-size: 15.5px; line-height: 1.5; }
+  .stop__weather { font-size: 12.5px; line-height: 1.6; }
+  .trip-edge--start { min-height: 80svh; }
+  .trip-edge--end { min-height: 120svh; }
+
+  .flt { --pad-f: 16px; border-radius: 22px; }
+  .flt__top { gap: 2px 10px; margin-bottom: 10px; }
+  .flt__no { font-size: 16px; }
+  .flt__air { font-size: 14px; }
+  .flt__status { order: 5; flex-basis: auto; }
+  .flt__code { font-size: 36px; }
+  .flt--compact .flt__code { font-size: 30px; }
+  .flt__time { font-size: 13.5px; }
+  .flt__city { font-size: 13px; }
+
+  .map__foot { left: 16px; right: 16px; bottom: 10px; }
+  .nowpill { min-height: 44px; padding: 0 16px 0 12px; font-size: 15px; gap: 8px; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .foot { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 359px) {
+  .fact { grid-template-columns: 1fr; gap: 4px; }
+  .flt__code { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
