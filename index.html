@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Where's Ab? Thailand &amp; Vietnam, Dec 2026 to Jan 2027</title>
+  <meta name="claude:search" content="A one-page travel tracker for a trip through Thailand and Vietnam. The top shows where the traveller is right now, where he sleeps tonight and what is next, with the page colour following the time of day there. Below, a map follows the route stop by stop as you scroll. Also known as a trip itinerary, whereabouts page or family travel update.">
+  <meta name="description" content="Where Ab is right now, where he's sleeping, and what he's up to.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1022">
+  <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <!-- 1 · WHERE HE IS NOW -->
+    <section class="now" id="now" aria-live="polite">
+      <div class="now__inner">
+        <p class="now__kicker mono" id="now-kicker">Finding Ab…</p>
+        <h1 class="now__place"><span class="fit" id="now-place">&nbsp;</span></h1>
+        <p class="now__country mono" id="now-country"></p>
+        <div class="now__flight" id="now-flight" hidden></div>
+
+        <dl class="now__facts">
+          <div class="fact fact--clock">
+            <dt class="mono">His time</dt>
+            <dd><span class="clock" id="now-his-time">--:--</span> <span class="fact__sub" id="now-his-day"></span></dd>
+          </div>
+          <div class="fact fact--clock" id="now-your-wrap">
+            <dt class="mono">Your time</dt>
+            <dd><span class="clock" id="now-your-time">--:--</span> <span class="fact__sub" id="now-your-day"></span></dd>
+          </div>
+          <div class="fact fact--wide">
+            <dt class="mono" id="now-sleep-label">Sleeping tonight</dt>
+            <dd id="now-sleep"></dd>
+          </div>
+          <div class="fact fact--wide">
+            <dt class="mono" id="now-today-label">Today</dt>
+            <dd id="now-today"></dd>
+          </div>
+          <div class="fact fact--wide">
+            <dt class="mono">Next</dt>
+            <dd id="now-next"></dd>
+          </div>
+        </dl>
+
+        <p class="now__note" id="now-note" hidden></p>
+
+        <div class="now__actions">
+          <a class="btn" id="now-jump" href="#journey">Show me where <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--quiet" href="#journey">See the whole trip</a>
+        </div>
+
+        <div class="rail" id="rail" aria-label="The whole trip, stop by stop"></div>
+      </div>
+    </section>
+
+    <!-- 2 · THE ROUTE -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey__map" aria-hidden="true">
+        <svg id="map" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="map__foot">
+          <p class="map__readout mono" id="map-readout"></p>
+          <span class="map__bar"><span id="map-progress"></span></span>
+        </div>
+      </div>
+
+      <div class="journey__stops" id="stops">
+        <header class="journey__intro">
+          <p class="mono eyebrow" id="journey-dates"></p>
+          <h2 id="journey-title">The whole trip</h2>
+          <p class="journey__lede" id="journey-lede"></p>
+        </header>
+        <!-- stops are built from trip.yml -->
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="mono" id="foot-updated"></p>
+      <p class="foot__small">Times on this page are worked out from the plan. If something changes on the road, Ab updates it here.</p>
+    </footer>
+  </main>
+
+  <a class="nowpill" id="nowpill" href="#now" aria-label="Back to where Ab is now">
+    <span class="nowpill__dot" aria-hidden="true"></span>
+    <span class="mono">Now</span>
+    <span id="nowpill-place"></span>
+  </a>
+
+  <noscript><p class="noscript">This page needs JavaScript to show where Ab is.</p></noscript>
+
+  <script src="assets/vendor/js-yaml.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

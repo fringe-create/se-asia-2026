@@ -1,0 +1,404 @@
+# ─────────────────────────────────────────────────────────────
+#  AB'S TRIP · the only file you need to edit
+#
+#  Edit on your phone in the GitHub app or github.com:
+#  open this file, tap the pencil, change text, Commit.
+#  The page updates within a minute or two.
+#
+#  Rules that keep it working:
+#   • Keep the indentation (spaces, never tabs).
+#   • Put text with a colon ( : ) in "double quotes".
+#   • Dates are YYYY-MM-DD. Times are 24h, Thailand/Vietnam time,
+#     unless a time ends in -08:00 (Los Angeles time).
+# ─────────────────────────────────────────────────────────────
+
+traveller: Ab
+updated: 2026-12-17            # change this whenever you edit
+note: ""                       # a line for the family, shown at the top. Leave "" for none.
+                               # e.g. note: "No signal on the mountain Tuesday, all good."
+
+# Thailand and Vietnam are both 7 hours ahead of UTC.
+local_offset: "+07:00"
+
+# ── PLACES ───────────────────────────────────────────────────
+# One entry per stop, in the order he visits them.
+# by: how he gets there (plane, car, train, boat)
+stops:
+  - id: bangkok
+    city: Bangkok
+    country: Thailand
+    lat: 13.7563
+    lon: 100.5018
+    by: plane
+    weather: "23–32°C, hot days"
+
+  - id: chiangmai
+    city: Chiang Mai
+    country: Thailand
+    lat: 18.7883
+    lon: 98.9853
+    by: plane
+    weather: "17–29°C, cool mornings. Close to freezing at dawn on Doi Inthanon."
+
+  - id: chiangrai
+    city: Chiang Rai
+    country: Thailand
+    lat: 19.9105
+    lon: 99.8406
+    by: car
+    weather: "15–28°C, cool mornings"
+
+  - id: chiangmai-again
+    city: Chiang Mai
+    label: Back to Chiang Mai
+    country: Thailand
+    lat: 18.7883
+    lon: 98.9853
+    by: car
+    weather: "17–29°C"
+
+  - id: hanoi
+    city: Hanoi
+    country: Vietnam
+    lat: 21.0278
+    lon: 105.8342
+    by: plane
+    weather: "12–21°C, cool, drizzle possible"
+
+  - id: catba
+    city: Cat Ba
+    label: Cat Ba & Lan Ha Bay
+    country: Vietnam
+    lat: 20.7272
+    lon: 107.0480
+    by: boat
+    weather: "13–19°C, windy on the water"
+
+  - id: ninhbinh
+    city: Ninh Binh
+    country: Vietnam
+    lat: 20.2506
+    lon: 105.9745
+    by: car
+    weather: "11–21°C, misty mornings"
+
+  - id: hoian
+    city: Hoi An
+    country: Vietnam
+    lat: 15.8801
+    lon: 108.3380
+    by: train
+    weather: "19–26°C, rain possible"
+
+  - id: mekong
+    city: Mekong Delta
+    label: The Mekong Delta
+    country: Vietnam
+    lat: 10.3367
+    lon: 106.0333
+    by: plane
+    weather: "22–32°C, hot and humid"
+
+  - id: saigon
+    city: Ho Chi Minh City
+    label: Saigon
+    country: Vietnam
+    lat: 10.7769
+    lon: 106.7009
+    by: car
+    weather: "22–33°C, hot dry days"
+
+# ── DAYS ─────────────────────────────────────────────────────
+# One line per day. stop = where he is that day (an id from above).
+# sleep = where he sleeps that night. big = the headline thing(s).
+# pins = optional map markers for that day. Icons: peak, elephant,
+#   balloon, temple, food, waterfall, kayak, bike, boat, lantern,
+#   sunrise, museum, glove, star. Get lat/lon from Google Maps
+#   (long-press a spot; the numbers are lat, lon).
+days:
+  - date: 2026-12-19
+    stop: bangkok
+    sleep: Le Méridien Bangkok
+    plan: Lands in Bangkok mid-morning, straight off the flights from LA. Temples by the river, then Chinatown for street food.
+    big: [Grand Palace & Wat Pho, Chinatown at night]
+    pins:
+      - { name: Grand Palace & Wat Pho, icon: temple, lat: 13.75, lon: 100.4913 }
+      - { name: Chinatown, icon: food, lat: 13.7409, lon: 100.5093 }
+
+  - date: 2026-12-20
+    stop: chiangmai
+    sleep: Airbnb near One Nimman
+    plan: Flies north after lunch and picks up a hire car. Evening at the Sunday Walking Street market.
+    big: [Sunday Walking Street]
+    pins:
+      - { name: Sunday Walking Street, icon: food, lat: 18.7877, lon: 98.9932 }
+
+  - date: 2026-12-21
+    stop: chiangmai
+    sleep: Airbnb near One Nimman
+    plan: A full day with rescued elephants.
+    big: [Elephant Nature Park]
+    pins:
+      - { name: Elephant Nature Park, icon: elephant, lat: 19.216, lon: 98.859 }
+
+  - date: 2026-12-22
+    stop: chiangmai
+    sleep: Airbnb near One Nimman
+    plan: Leaves at 4am for Doi Inthanon, Thailand's highest mountain. Sunrise hike, the summit, then the Pha Dok Siew trail. Muay Thai fight at 9pm.
+    big: [Doi Inthanon mountain hikes, Muay Thai night]
+    pins:
+      - { name: "Doi Inthanon, 2,565 m", icon: peak, lat: 18.5883, lon: 98.4867 }
+      - { name: Muay Thai, icon: glove, lat: 18.805, lon: 98.975 }
+
+  - date: 2026-12-23
+    stop: chiangmai
+    sleep: Airbnb near One Nimman
+    plan: Sunrise hot-air balloon flight. Maybe the Sticky Waterfall after.
+    big: [Sunrise balloon flight]
+    pins:
+      - { name: Sunrise balloon, icon: balloon, lat: 18.83, lon: 99.04 }
+      - { name: Sticky Waterfall, icon: waterfall, lat: 19.064, lon: 99.079 }
+
+  - date: 2026-12-24
+    stop: chiangrai
+    sleep: Baan Jaru guesthouse
+    plan: Early drive to Chiang Rai. White Temple, Wat Huay Pla Kang, Blue Temple. Christmas Eve dinner at the Night Bazaar.
+    big: [White Temple & Blue Temple, Christmas Eve]
+    pins:
+      - { name: White Temple, icon: temple, lat: 19.8243, lon: 99.7631 }
+      - { name: Wat Huay Pla Kang, icon: temple, lat: 19.9345, lon: 99.8085 }
+      - { name: Blue Temple, icon: temple, lat: 19.9234, lon: 99.8411 }
+
+  - date: 2026-12-25
+    stop: chiangmai-again
+    sleep: Airbnb near One Nimman
+    plan: Morning in Chiang Rai and a waterfall hike, then the drive back to Chiang Mai for Christmas dinner.
+    big: [Khun Korn Waterfall, Christmas dinner]
+    pins:
+      - { name: Khun Korn Waterfall, icon: waterfall, lat: 19.8573, lon: 99.6247 }
+      - { name: Christmas dinner, icon: star, lat: 18.796, lon: 98.968 }
+
+  - date: 2026-12-26
+    stop: hanoi
+    sleep: Hanoi Media Hotel & Spa, Old Quarter
+    plan: Flies to Hanoi at lunchtime. Evening walk around Hoàn Kiếm Lake.
+    big: [Hanoi Old Quarter]
+    pins:
+      - { name: Hoàn Kiếm Lake, icon: temple, lat: 21.0288, lon: 105.8525 }
+
+  - date: 2026-12-27
+    stop: hanoi
+    sleep: "Group hotel: Hong Ngoc Dynastie or Imperial Hotel & Spa (to be confirmed)"
+    plan: Meets his Much Better Adventures group at 4:30pm. Welcome dinner.
+    big: [Group tour starts]
+    pins:
+      - { name: Welcome dinner, icon: food, lat: 21.034, lon: 105.85 }
+
+  - date: 2026-12-28
+    stop: hanoi
+    sleep: "Group hotel: Hong Ngoc Dynastie or Imperial Hotel & Spa (to be confirmed)"
+    plan: Cycling the Co Loa countryside. Street food tour at night.
+    big: [Co Loa bike ride]
+    pins:
+      - { name: Co Loa bike ride, icon: bike, lat: 21.1158, lon: 105.873 }
+
+  - date: 2026-12-29
+    stop: catba
+    sleep: Cat Ba Paradise Hotel
+    plan: About 5 hours by road and ferry to Cat Ba Island. Hike up Ngu Lam Peak.
+    big: [Ngu Lam Peak hike]
+    pins:
+      - { name: Ngu Lam Peak, icon: peak, lat: 20.798, lon: 106.997 }
+
+  - date: 2026-12-30
+    stop: catba
+    sleep: Cat Ba Paradise Hotel
+    plan: Kayaking between limestone islands, caves and lagoons. Lunch on the boat.
+    big: [Kayaking Lan Ha Bay]
+    pins:
+      - { name: Kayaking Lan Ha Bay, icon: kayak, lat: 20.73, lon: 107.11 }
+
+  - date: 2026-12-31
+    stop: ninhbinh
+    sleep: Hidden Charm Hotel
+    plan: About 5 hours by road to Ninh Binh. Cycling Tam Coc and a sampan boat ride. New Year's Eve.
+    big: [Tam Coc by bike and boat, New Year's Eve]
+    pins:
+      - { name: Tam Coc by boat, icon: boat, lat: 20.2153, lon: 105.937 }
+      - { name: "New Year's Eve", icon: star, lat: 20.2506, lon: 105.9745 }
+
+  - date: 2027-01-01
+    stop: ninhbinh
+    sleep: Overnight train to Da Nang
+    plan: Sunrise hike up Hang Mua, cycling Van Long, lunch with a local family. Night train south at 9:39pm.
+    big: [Hang Mua sunrise hike]
+    pins:
+      - { name: Hang Mua sunrise, icon: sunrise, lat: 20.23, lon: 105.935 }
+      - { name: Van Long by bike, icon: bike, lat: 20.353, lon: 105.893 }
+
+  - date: 2027-01-02
+    stop: hoian
+    sleep: Silkian Hoi An (or similar)
+    plan: Train arrives late morning. Sunset kayak to Lantern Town.
+    big: [Sunset kayak to Lantern Town]
+    pins:
+      - { name: Lantern Town, icon: lantern, lat: 15.877, lon: 108.328 }
+
+  - date: 2027-01-03
+    stop: hoian
+    sleep: Silkian Hoi An (or similar)
+    plan: Biking, local food and culture around Hoi An.
+    pins:
+      - { name: Biking Hoi An, icon: bike, lat: 15.9, lon: 108.36 }
+
+  - date: 2027-01-04
+    stop: mekong
+    sleep: Mekong Lodge
+    plan: Flies Da Nang to Ho Chi Minh City, then on to the Mekong Delta. Boat trip through villages and markets.
+    big: [Mekong boat journey]
+    pins:
+      - { name: Mekong by boat, icon: boat, lat: 10.33, lon: 106.03 }
+
+  - date: 2027-01-05
+    stop: mekong
+    sleep: Mekong Lodge
+    plan: Cycling Tan Phong island, local crafts, Cai Be market by boat.
+    pins:
+      - { name: Tan Phong by bike, icon: bike, lat: 10.3, lon: 106.08 }
+
+  - date: 2027-01-06
+    stop: saigon
+    sleep: The Hammock Hotel, District 1
+    plan: The group tour ends. Into Ho Chi Minh City, dinner and a walk along the river.
+
+  - date: 2027-01-07
+    stop: saigon
+    sleep: The Hammock Hotel, District 1
+    plan: War Remnants Museum and Independence Palace. Coffee and street photography.
+    big: [War Remnants Museum]
+    pins:
+      - { name: War Remnants Museum, icon: museum, lat: 10.7795, lon: 106.6921 }
+
+  - date: 2027-01-08
+    stop: saigon
+    sleep: The Hammock Hotel, District 1
+    plan: An open day in Saigon. Maybe Chợ Lớn and Bình Tây Market.
+    pins:
+      - { name: Bình Tây Market, icon: food, lat: 10.7499, lon: 106.651 }
+
+  - date: 2027-01-09
+    stop: saigon
+    sleep: Overnight flight home
+    plan: Last day in Saigon. Flies home at 11:45pm, changing planes in Tokyo.
+
+# ── FLIGHTS ──────────────────────────────────────────────────
+# Every flight, one leg per entry. Times are the local time at
+# that airport: add the offset when it isn't Thailand/Vietnam
+# (+07:00). Los Angeles is -08:00, Hong Kong +08:00, Tokyo +09:00.
+# A flight with only a date (no times) shows as "time set by the tour".
+flights:
+  - flight: AA8936
+    airline: Cathay Pacific
+    from: LAX
+    to: HKG
+    depart: "2026-12-17 21:20 -08:00"
+    arrive: "2026-12-19 05:05 +08:00"
+
+  - flight: AA8906
+    airline: Cathay Pacific
+    from: HKG
+    to: BKK
+    depart: "2026-12-19 08:30 +08:00"
+    arrive: "2026-12-19 10:35"
+
+  - flight: TG110
+    airline: Thai Airways
+    from: BKK
+    to: CNX
+    depart: "2026-12-20 13:25"
+    arrive: "2026-12-20 14:40"
+
+  - flight: FD870
+    airline: Thai AirAsia
+    from: CNX
+    to: HAN
+    depart: "2026-12-26 13:20"
+    arrive: "2026-12-26 14:50"
+
+  - flight: Group flight
+    airline: Booked by the tour
+    from: DAD
+    to: SGN
+    date: 2027-01-04
+
+  - flight: AA8494
+    airline: Japan Airlines
+    from: SGN
+    to: HND
+    depart: "2027-01-09 23:45"
+    arrive: "2027-01-10 06:55 +09:00"
+
+  - flight: AA170
+    airline: American Airlines
+    from: HND
+    to: LAX
+    depart: "2027-01-10 13:05 +09:00"
+    arrive: "2027-01-10 06:20 -08:00"
+
+# Airport codes used above. Add a line if you add a new airport.
+airports:
+  LAX: { city: Los Angeles, name: Los Angeles International, lat: 33.94, lon: -118.41 }
+  HKG: { city: Hong Kong, name: Hong Kong International, lat: 22.31, lon: 113.91 }
+  BKK: { city: Bangkok, name: Suvarnabhumi, lat: 13.69, lon: 100.75 }
+  CNX: { city: Chiang Mai, name: Chiang Mai International, lat: 18.77, lon: 98.96 }
+  HAN: { city: Hanoi, name: Noi Bai International, lat: 21.22, lon: 105.81 }
+  DAD: { city: Da Nang, name: Da Nang International, lat: 16.04, lon: 108.20 }
+  SGN: { city: Ho Chi Minh City, name: Tan Son Nhat, lat: 10.82, lon: 106.66 }
+  HND: { city: Tokyo, name: Haneda, lat: 35.55, lon: 139.78 }
+
+# ── MOVES ────────────────────────────────────────────────────
+# Door-to-door journeys with known times (flights are listed
+# above too). While one is happening, the top of the page says
+# he's on the move.
+moves:
+  - from: home
+    to: bangkok
+    leave: "2026-12-17 21:20 -08:00"
+    arrive: "2026-12-19 10:35"
+    what: Flying Los Angeles to Bangkok, changing planes in Hong Kong
+
+  - from: bangkok
+    to: chiangmai
+    leave: "2026-12-20 13:25"
+    arrive: "2026-12-20 14:40"
+    what: Flying Bangkok to Chiang Mai
+
+  - from: chiangmai
+    to: chiangrai
+    leave: "2026-12-24 05:30"
+    arrive: "2026-12-24 09:00"
+    what: Driving to Chiang Rai, about 3½ hours
+
+  - from: chiangrai
+    to: chiangmai-again
+    leave: "2026-12-25 15:00"
+    arrive: "2026-12-25 18:30"
+    what: Driving back to Chiang Mai
+
+  - from: chiangmai-again
+    to: hanoi
+    leave: "2026-12-26 13:20"
+    arrive: "2026-12-26 14:50"
+    what: Flying Chiang Mai to Hanoi
+
+  - from: ninhbinh
+    to: hoian
+    leave: "2027-01-01 21:39"
+    arrive: "2027-01-02 11:25"
+    what: Overnight train south to Da Nang
+
+  - from: saigon
+    to: home
+    leave: "2027-01-09 23:45"
+    arrive: "2027-01-10 06:20 -08:00"
+    what: Flying home to Los Angeles, changing planes in Tokyo
